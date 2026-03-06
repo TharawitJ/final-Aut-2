@@ -1,0 +1,69 @@
+@BASE_URL=http://localhost:4000
+
+### 0. GET root
+GET {{BASE_URL}}
+
+### 1. POST register Doc
+POST {{BASE_URL}}/auth/register/doctor
+Content-Type: application/json
+
+{
+  "username": "dr_smith",
+  "password": "string",
+  "specialization": "Cardiologist"
+}
+### 2. POST register User
+POST {{BASE_URL}}/auth/register/user
+Content-Type: application/json
+
+{
+  "username": "johndoe_patient",
+  "password": "string"
+}
+### 3. POST login doc
+POST {{BASE_URL}}/auth/login/doctor
+Content-Type: application/json
+
+{
+  "username": "dr_smith",
+  "password": "string"
+}
+
+### 4. POST login User
+POST {{BASE_URL}}/auth/login/user
+Content-Type: application/json
+
+{
+  "username": "johndoe_patient",
+  "password": "string"
+}
+
+### 5. GET /users/me
+GET {{BASE_URL}}/users/me
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwidXNlcm5hbWUiOiJqb2huZG9lX3BhdGllbnQiLCJpYXQiOjE3NzI3OTE1NjUsImV4cCI6MTc3Mjg3Nzk2NX0.pLB7FPLFq2EJ05yPllJyT_HyB4bDoiIoiX7boEwRVPM
+
+### 6. PUT users/me
+PUT {{BASE_URL}}/users/me
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwidXNlcm5hbWUiOiJqb2huZG9lX3BhdGllbnQiLCJpYXQiOjE3NzI3OTEzODMsImV4cCI6MTc3Mjg3Nzc4M30.dr6A7_9xbxq86iJriCzIKy7ywselMEYssQvPkNoJugc
+
+{
+  "username": "New_username",
+  "password": "string"
+}
+### 7. GET /doctors/me
+GET {{BASE_URL}}/doctors/me
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJkcl9zbWl0aCIsImlhdCI6MTc3Mjc4ODY3NywiZXhwIjoxNzcyODc1MDc3fQ.cjwkCDJ_mKDRmaS_LNizphVq4cbuXH7HgHQ-B-v2bgY
+
+### 8. PUT doctors/me
+PUT {{BASE_URL}}/doctors/me
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJkcl9zbWl0aCIsImlhdCI6MTc3Mjc4ODY3NywiZXhwIjoxNzcyODc1MDc3fQ.cjwkCDJ_mKDRmaS_LNizphVq4cbuXH7HgHQ-B-v2bgY
+
+{
+  "username": "New_dr_smith",
+  "password": "string",
+  "specialization": "New_specialization"
+}
