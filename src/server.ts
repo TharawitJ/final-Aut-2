@@ -3,7 +3,7 @@ import express from "express"
 import authRouter from "./routes/auth.routes.js"
 import userRouter from './routes/user.routes.js'
 import docterRouter from './routes/doc.routes.js'
-// import healthRecRouter from './routes/user.routes.js'
+import healthRecRouter from './routes/health-rec.routes.js'
 // import docNoteRouter from './routes/user.routes.js'
 
 const app = express();
@@ -18,7 +18,7 @@ app.get("/", (req, res) => {
 app.use("/auth",authRouter)
 app.use("/users",userRouter)
 app.use("/doctors",docterRouter)
-// app.use("/health-records",healthRecRouter)
+app.use("/health-records",healthRecRouter)
 // app.use("/doctor-notes",docNoteRouter)
 
 app.listen(PORT,()=>{console.log(`Server running at PORT:${PORT}`)})
